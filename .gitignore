@@ -6,3 +6,5 @@
 auth.json
 composer.lock
 package-lock.json
+phpcs.xml
+.phpcs-cache
