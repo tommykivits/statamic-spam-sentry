@@ -1,0 +1,50 @@
+fields:
+  - handle: blacklist
+    field:
+      type: list
+      display: Blocked Words
+      instructions: >
+        Add additional words or regular expressions to the spam blacklist.
+        Prefix regular expressions with `regex:`.
+        Example: `regex:/https?:\/\/[^\s]+\.(ru|cn|tk)\b/iu`
+      listable: true
+      sortable: false
+      replicator_preview: false
+      duplicate: false
+      actions: false
+
+  - handle: whitelist
+    field:
+      type: list
+      display: Allowed Words
+      instructions: >
+        Words in this list are always allowed and will be excluded from spam detection.
+      listable: true
+      sortable: false
+      replicator_preview: false
+      duplicate: false
+      actions: false
+
+  - handle: abuseipdb_enabled
+    field:
+      type: toggle
+      display: Enable AbuseIPDB
+      instructions: >
+        Check the submitter's IP address against the AbuseIPDB reputation database after a successful form submission.
+        An API key is required and must be configured using the `ABUSEIPDB_API_KEY` environment variable.
+        More information: https://www.abuseipdb.com
+
+  - handle: abuseipdb_confidence_score
+    field:
+      type: integer
+      display: Minimum Confidence Score
+      instructions: >
+        An IP address will be considered abusive when its AbuseIPDB confidence score is greater than or equal to this value.
+        Enter a value between 0 and 100.
+      default: 90
+      validate:
+        - integer
+        - min:0
+        - max:100
+      if:
+        abuseipdb_enabled: equals true

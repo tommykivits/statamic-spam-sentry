@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset>
+    <arg name="basepath" value="."/>
+    <arg name="cache" value=".phpcs-cache"/>
+    <arg name="colors"/>
+    <arg name="extensions" value="php"/>
+
+    <rule ref="Finetic">
+        <!-- PHPCS 3.7.2 has no support for final readonly classes -->
+        <!-- See: https://github.com/squizlabs/PHP_CodeSniffer/issues/3727 -->
+        <exclude name="PSR1.Files.SideEffects.FoundWithSymbols" />
+    </rule>
+
+    <file>src/</file>
+    <exclude-pattern>src/Providers/AppServiceProvider.php</exclude-pattern>
+
+    <rule ref="SlevomatCodingStandard.TypeHints.DeclareStrictTypes.DeclareStrictTypesMissing">
+        <exclude-pattern>./config/bundles.php</exclude-pattern>
+        <exclude-pattern>./config/preload.php</exclude-pattern>
+        <exclude-pattern>./public/index.php</exclude-pattern>
+        <exclude-pattern>./src/Kernel.php</exclude-pattern>
+        <exclude-pattern>./tests/bootstrap.php</exclude-pattern>
+    </rule>
+
+    <rule ref="SlevomatCodingStandard.Namespaces.ReferenceUsedNamesOnly.ReferenceViaFullyQualifiedName">
+        <exclude-pattern>./config/bundles.php</exclude-pattern>
+    </rule>
+
+    <rule ref="PSR12.Operators.OperatorSpacing.NoSpaceBefore">
+        <exclude-pattern>./config/preload.php</exclude-pattern>
+        <exclude-pattern>./public/index.php</exclude-pattern>
+        <exclude-pattern>./tests/bootstrap.php</exclude-pattern>
+    </rule>
+
+    <rule ref="PSR12.Operators.OperatorSpacing.NoSpaceAfter">
+        <exclude-pattern>./config/preload.php</exclude-pattern>
+        <exclude-pattern>./public/index.php</exclude-pattern>
+        <exclude-pattern>./tests/bootstrap.php</exclude-pattern>
+    </rule>
+
+    <rule ref="SlevomatCodingStandard.Functions.StaticClosure.ClosureNotStatic">
+        <exclude-pattern>./public/index.php</exclude-pattern>
+    </rule>
+</ruleset>

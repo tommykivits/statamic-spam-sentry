@@ -1,0 +1,15 @@
+{
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "watch": "vite build --watch",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@statamic/cms": "file:./workbench/vendor/statamic/cms/resources/dist-package"
+  },
+  "devDependencies": {
+    "laravel-vite-plugin": "^1.3.0",
+    "vite": "^6.4.3"
+  }
+}

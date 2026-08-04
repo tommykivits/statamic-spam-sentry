@@ -1,0 +1,35 @@
+{
+  "name": "tommykivits/statamic-spam-sentry",
+  "description": "Spam Sentry adds a smart validator to form fields in your Statamic site.",
+  "type": "library",
+  "keywords": ["finetic", "statamic", "spam"],
+  "require": {
+    "php": "^8.3",
+    "statamic/cms": "^6.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "Tommykivits\\SpamSentry\\": "src/"
+    }
+  },
+  "extra": {
+    "statamic": {
+      "name": "Spam Sentry",
+      "description": "Spam Sentry adds a smart validator to form fields in your Statamic site.",
+      "developer": "Tommy Kivits"
+    },
+    "laravel": {
+      "providers": [
+        "Tommykivits\\SpamSentry\\ServiceProvider"
+      ]
+    }
+  },
+  "require-dev": {
+    "finetic/coding-standard": "^4.0"
+  },
+  "config": {
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": true
+    }
+  }
+}
