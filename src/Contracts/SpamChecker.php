@@ -6,7 +6,7 @@ namespace Tommykivits\SpamSentry\Contracts;
 
 use Tommykivits\SpamSentry\Exceptions\SpamFoundException;
 
-interface SpamCheck
+interface SpamChecker
 {
     /**
      * @throws SpamFoundException

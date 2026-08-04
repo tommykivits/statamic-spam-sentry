@@ -10,16 +10,16 @@ use Illuminate\Http\Client\Response;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Http;
 use Tommykivits\SpamSentry\Contracts\IpReputationCache;
-use Tommykivits\SpamSentry\Contracts\SettingsRepository;
-use Tommykivits\SpamSentry\Contracts\SpamCheck;
+use Tommykivits\SpamSentry\Contracts\SettingsStore;
+use Tommykivits\SpamSentry\Contracts\SpamChecker;
 use Tommykivits\SpamSentry\Exceptions\SpamFoundException;
 
 use function sprintf;
 
-final readonly class IpChecker implements SpamCheck
+final readonly class IpChecker implements SpamChecker
 {
     public function __construct(
-        private SettingsRepository $settings,
+        private SettingsStore $settings,
         private IpReputationCache $cache,
     ) {
     }

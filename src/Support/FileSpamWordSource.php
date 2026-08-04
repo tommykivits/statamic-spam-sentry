@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tommykivits\SpamSentry\Support;
 
-use Tommykivits\SpamSentry\Contracts\SettingsRepository;
+use Tommykivits\SpamSentry\Contracts\SettingsStore;
 use Tommykivits\SpamSentry\Contracts\SpamWordSource;
 
 use function collect;
@@ -16,7 +16,7 @@ use function storage_path;
 final readonly class FileSpamWordSource implements SpamWordSource
 {
     public function __construct(
-        private SettingsRepository $settings,
+        private SettingsStore $settings,
         private ?string $path = null,
     ) {
     }

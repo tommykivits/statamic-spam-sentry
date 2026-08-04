@@ -10,7 +10,7 @@ use Statamic\Facades\Utility;
 use Statamic\Providers\AddonServiceProvider;
 use Statamic\Statamic;
 use Tommykivits\SpamSentry\Contracts\IpReputationCache;
-use Tommykivits\SpamSentry\Contracts\SettingsRepository;
+use Tommykivits\SpamSentry\Contracts\SettingsStore;
 use Tommykivits\SpamSentry\Contracts\SpamLogStore;
 use Tommykivits\SpamSentry\Contracts\SpamWordSource;
 use Tommykivits\SpamSentry\Listeners\CheckSubmissionForBannedIp;
@@ -42,8 +42,8 @@ final class ServiceProvider extends AddonServiceProvider
     public function register(): void
     {
         $this->app->bind(
-            SettingsRepository::class,
-            static fn(): SettingsRepository => new class implements SettingsRepository {
+            SettingsStore::class,
+            static fn(): SettingsStore => new class implements SettingsStore {
                 public function get(string $key, mixed $default = null): mixed
                 {
                     return Addon::get('tommykivits/statamic-spam-sentry')->settings()->get($key, $default);
@@ -89,7 +89,7 @@ final class ServiceProvider extends AddonServiceProvider
         Utility::extend(function (): void {
             Utility::register('spam-sentry-log')
                 ->inertia('spam-sentry::SpamLog', fn(): array => [
-                    'entries' => $this->app->make(SpamLogStore::class)->recent(100),
+                    'entries' => $this->app->make(SpamLogStore::class)->recent(),
                 ])
                 ->icon('book-next-page')
                 ->title('Spam Sentry Log')

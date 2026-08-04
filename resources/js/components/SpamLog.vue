@@ -37,7 +37,7 @@ defineProps({
         >
           <TableRow>
             <TableCell class="w-48 font-bold">
-              Time
+              Date & Time
             </TableCell>
 
             <TableCell class="w-32 font-bold">
@@ -59,10 +59,10 @@ defineProps({
 
           <TableRow
               v-for="(entry, index) in entries"
-              :key="`${entry.occurredAt}-${entry.type}-${index}`"
+              :key="`${entry.occurred_at}-${entry.type}-${index}`"
           >
             <TableCell class="whitespace-nowrap text-sm">
-              {{ entry.occurredAt }}
+              {{ entry.occurred_at }}
             </TableCell>
 
             <TableCell class="whitespace-nowrap">

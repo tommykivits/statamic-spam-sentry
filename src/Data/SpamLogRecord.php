@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Tommykivits\SpamSentry\Contracts;
+namespace Tommykivits\SpamSentry\Data;
 
 use DateMalformedStringException;
 use DateTimeImmutable;
 use DateTimeInterface;
 
-final readonly class SpamLogEntry
+final readonly class SpamLogRecord
 {
     public function __construct(
         public string $type,
         public string $message,
         public ?string $ip,
         public ?string $path,
-        public DateTimeImmutable|string $occurredAt,
+        public DateTimeImmutable $occurredAt,
     ) {
     }
 
@@ -29,7 +29,7 @@ final readonly class SpamLogEntry
             'message' => $this->message,
             'ip' => $this->ip,
             'path' => $this->path,
-            'occurred_at' => $this->occurredAt->format(DateTimeInterface::ATOM),
+            'occurred_at' => $this->occurredAt->format('Y-m-d H:i'),
         ];
     }
 
@@ -45,7 +45,7 @@ final readonly class SpamLogEntry
             ip: $data['ip'] ?? null,
             path: $data['path'] ?? null,
             occurredAt: $data['occurred_at']
-                ? (new DateTimeImmutable((string) $data['occurred_at']))->format('Y-m-d H:i')
+                ? new DateTimeImmutable((string) $data['occurred_at'])
                 : new DateTimeImmutable(),
         );
     }

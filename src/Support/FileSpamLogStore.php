@@ -7,8 +7,8 @@ namespace Tommykivits\SpamSentry\Support;
 use DateMalformedStringException;
 use Illuminate\Support\Facades\File;
 use Random\RandomException;
-use Tommykivits\SpamSentry\Contracts\SpamLogEntry;
 use Tommykivits\SpamSentry\Contracts\SpamLogStore;
+use Tommykivits\SpamSentry\Data\SpamLogRecord;
 
 use function array_filter;
 use function array_map;
@@ -39,7 +39,7 @@ final readonly class FileSpamLogStore implements SpamLogStore
     /**
      * @throws RandomException
      */
-    public function record(SpamLogEntry $entry): void
+    public function record(SpamLogRecord $entry): void
     {
         File::ensureDirectoryExists(dirname($this->path));
         file_put_contents(
@@ -56,15 +56,16 @@ final readonly class FileSpamLogStore implements SpamLogStore
     }
 
     /**
-     * @return list<SpamLogEntry>
+     * @return list<SpamLogRecord>
      * @throws DateMalformedStringException
      */
     public function recent(int $limit = 100): array
     {
-        $lines = array_slice($this->lines(), -$limit);
         $entries = array_map(
-            static fn(string $line): SpamLogEntry => SpamLogEntry::fromArray((array) json_decode($line, true)),
-            $lines,
+            static fn(string $line): array => SpamLogRecord::fromArray(
+                (array) json_decode($line, true)
+            )->toArray(),
+            array_slice($this->lines(), -$limit),
         );
 
         return array_reverse($entries);

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Tommykivits\SpamSentry\Services;
 
 use Illuminate\Support\Facades\Log;
-use Tommykivits\SpamSentry\Contracts\SpamCheck;
+use Tommykivits\SpamSentry\Contracts\SpamChecker;
 use Tommykivits\SpamSentry\Contracts\SpamWordSource;
 use Tommykivits\SpamSentry\Exceptions\SpamFoundException;
 
@@ -18,7 +18,7 @@ use function str_starts_with;
 use function substr;
 use function trim;
 
-final readonly class TextSpamChecker implements SpamCheck
+final readonly class TextSpamChecker implements SpamChecker
 {
     public function __construct(
         private SpamWordSource $words,

@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Tommykivits\SpamSentry\Support;
 
 use Illuminate\Support\Facades\Log;
-use Tommykivits\SpamSentry\Contracts\SpamLogEntry;
 use Tommykivits\SpamSentry\Contracts\SpamLogStore;
+use Tommykivits\SpamSentry\Data\SpamLogRecord;
 use Tommykivits\SpamSentry\Exceptions\SpamFoundException;
 
 use function now;
@@ -21,7 +21,7 @@ final readonly class SpamLogger
 
     public function log(SpamFoundException $exception): void
     {
-        $entry = new SpamLogEntry(
+        $entry = new SpamLogRecord(
             type: $exception->getType(),
             message: $exception->getMessage(),
             ip: request()->ip(),
